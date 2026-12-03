@@ -657,8 +657,10 @@ EOF
         kubectl kustomize | sed -e 's:batch/v1:batch/v1beta1:' | kubectl apply -f -
     fi
 
-    # install wes-ollama (depends on LAN_IP)
+    # install virutal services to point to host services
     kubectl kustomize wes-ollama | envsubst | kubectl apply -f -
+    # TODO only install on neon nodes
+    # kubectl kustomize wes-neon-kafka-mirror | envsubst | kubectl apply -f -
 
     # manage chirpstack deployment based on node manifest
     if jq -e '.sensors[] | select(.name | ascii_downcase == "lorawan gateway")' /etc/waggle/node-manifest-v2.json > /dev/null; then
