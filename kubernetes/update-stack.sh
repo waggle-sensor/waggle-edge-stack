@@ -1,6 +1,8 @@
 #!/bin/bash
 set -e
 
+export LAN_IP=$(ip -4 -br addr show lan0 | awk '{print $3}' | cut -d/ -f1)
+
 WAGGLE_CONFIG_DIR="${WAGGLE_CONFIG_DIR:-/etc/waggle}"
 WAGGLE_BIN_DIR="${WAGGLE_BIN_DIR:-/usr/bin}"
 SES_VERSION="${SES_VERSION:-0.30.0}"
@@ -655,7 +657,8 @@ EOF
         kubectl kustomize | sed -e 's:batch/v1:batch/v1beta1:' | kubectl apply -f -
     fi
 
-    ./wes-ollama/install
+    # install wes-ollama (depends on LAN_IP)
+    kubectl kustomize wes-ollama | envsubst | kubectl apply -f -
 
     # manage chirpstack deployment based on node manifest
     if jq -e '.sensors[] | select(.name | ascii_downcase == "lorawan gateway")' /etc/waggle/node-manifest-v2.json > /dev/null; then
