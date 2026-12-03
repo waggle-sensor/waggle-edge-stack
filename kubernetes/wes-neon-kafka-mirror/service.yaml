@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: neon-kafka-mirror
+spec:
+  type: ClusterIP
+  ports:
+    - port: 9094
+      targetPort: 9094
