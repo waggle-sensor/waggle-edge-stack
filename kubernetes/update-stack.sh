@@ -655,7 +655,7 @@ EOF
         kubectl kustomize | sed -e 's:batch/v1:batch/v1beta1:' | kubectl apply -f -
     fi
 
-    kubectl apply -k wes-ollama
+    ./wes-ollama/install
 
     # manage chirpstack deployment based on node manifest
     if jq -e '.sensors[] | select(.name | ascii_downcase == "lorawan gateway")' /etc/waggle/node-manifest-v2.json > /dev/null; then
