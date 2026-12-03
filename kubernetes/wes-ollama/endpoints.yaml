@@ -4,6 +4,6 @@ metadata:
   name: ollama
 subsets:
   - addresses:
-      - ip: ${LAN_IP:-10.31.81.1}
+      - ip: ${LAN_IP}
     ports:
       - port: 11434
